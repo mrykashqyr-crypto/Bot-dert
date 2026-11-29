@@ -26,7 +26,7 @@ function appendLog(line) {
   }
 }
 
-// عرض ملف index.html الموجود في الجذر مباشرة
+// قراءة index.html مباشرة من الجذر
 app.get("/", (_, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
@@ -45,7 +45,6 @@ app.post("/api/deploy", upload.array("botFiles", 10), (req, res) => {
 
   liveLogs = "تم استلام الملفات، جاري تثبيت الحزم وتشغيل البوت...\n";
 
-  // تثبيت حزم البوت تلقائياً ثم تشغيله
   const installProc = spawn("npm", ["install"], { cwd: BOT_DIR, env });
 
   installProc.stdout.on("data", (d) => appendLog(d.toString()));
